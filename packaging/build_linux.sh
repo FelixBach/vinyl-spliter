@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="0.4.1"
+VERSION="1.0.0"
 PYTHON="${PYTHON:-python3}"
 VENV="${BUILD_VENV:-${ROOT}/.build-venv}"
 

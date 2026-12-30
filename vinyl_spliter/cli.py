@@ -98,7 +98,7 @@ def _argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--album-artist", help="Override the album artist")
     parser.add_argument("--album", help="Override the album title")
     parser.add_argument("--year", help="Override the release year")
-    parser.add_argument("--version", action="version", version="%(prog)s 0.4.1")
+    parser.add_argument("--version", action="version", version="%(prog)s 1.0.0")
     return parser
 
 
