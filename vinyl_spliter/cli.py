@@ -59,7 +59,7 @@ def _argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--threshold", type=float, default=SILENCE_THRESHOLD_DB)
     parser.add_argument("--min-silence", type=int, default=MIN_SILENCE_LEN_MS)
     parser.add_argument("--seek-step", type=int, default=SEEK_STEP_MS)
-    parser.add_argument("--version", action="version", version="%(prog)s 0.4.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.4.1")
     return parser
 
 

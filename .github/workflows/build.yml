@@ -3,6 +3,7 @@ name: test-and-build
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -51,34 +52,22 @@ jobs:
             dist/vinyl-spliter
           if-no-files-found: error
 
-  windows-starter:
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [test, package]
     timeout-minutes: 10
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/download-artifact@v4
         with:
-          python-version: "3.12"
-      - name: Create Windows starter archive
-        shell: bash
-        run: |
-          rm -rf dist/windows-starter
-          mkdir -p dist/windows-starter
-          cp windows_install.bat windows_start.bat pyproject.toml readme.md vinyl_spliter_app.py dist/windows-starter/
-          cp -R vinyl_spliter dist/windows-starter/
-          python - <<'PY'
-          from pathlib import Path
-          from zipfile import ZIP_DEFLATED, ZipFile
-
-          root = Path("dist/windows-starter")
-          with ZipFile("dist/vinyl-spliter-windows-starter.zip", "w", ZIP_DEFLATED) as archive:
-              for path in sorted(root.rglob("*")):
-                  if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc":
-                      archive.write(path, path.relative_to(root))
-          PY
-      - name: Upload Windows starter artifact
-        uses: actions/upload-artifact@v4
+          name: vinyl-spliter-linux
+          path: release-assets
+      - name: Publish Linux release
+        uses: softprops/action-gh-release@v2
         with:
-          name: vinyl-spliter-windows-starter
-          path: dist/vinyl-spliter-windows-starter.zip
-          if-no-files-found: error
+          tag_name: ${{ github.ref_name }}
+          name: Vinyl Spliter ${{ github.ref_name }}
+          files: release-assets/*
+          generate_release_notes: true

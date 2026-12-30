@@ -35,7 +35,7 @@ Status: **Implemented** — the CLI and desktop application are included.
 | Peak calculation | `numpy` | Same as the CLI script |
 | ID3 tagging | `mutagen` | Same as the CLI script |
 | Project file | JSON | Simple, readable, versionable |
-| Distribution | `PyInstaller` | Binary for Linux and Windows; batch starters are also available for Windows |
+| Distribution | `PyInstaller` | Linux binaries; Windows installation from source is described in the README |
 
 **Why not web/Electron?** Dragging markers in a real waveform is possible in a
 browser, but audio decoding and performance are simpler in Python. The app stays

@@ -42,21 +42,28 @@ python -m pip install -e ".[gui,dev]"
 pytest
 ```
 
-## Windows batch starters
+## Windows installation
 
-The GitHub Actions artifact `vinyl-spliter-windows-starter` contains the
-packagable project and two double-clickable batch files:
+Windows users install from the source code; no Windows binary release is
+provided.
 
-1. Extract the ZIP archive.
-2. Run `windows_install.bat`. Python 3.12 and ffmpeg must be installed.
-3. Run `windows_start.bat` to start the GUI without opening a terminal manually.
+1. Install Python 3.12 and ffmpeg. On Windows, ffmpeg can be installed with
+   Chocolatey:
 
-The batch files use the following commands:
+   ```powershell
+   choco install ffmpeg -y
+   ```
 
-```cmd
-py -3.12 -m pip install ".[gui]"
-py -3.12 -m vinyl_spliter --gui
-```
+   Make sure `C:\tools\ffmpeg\bin` is on `PATH`, then open a new Command Prompt.
+2. Download and extract the source code, or clone the repository.
+3. Open Command Prompt in the project directory and run:
+
+   ```cmd
+   py -3.12 -m pip install ".[gui]"
+   py -3.12 -m vinyl_spliter --gui
+   ```
+
+The GUI starts directly after installation.
 
 ## CLI
 
@@ -189,13 +196,9 @@ Linux builds an executable and a Debian package:
 bash packaging/build_linux.sh
 ```
 
-Windows uses the batch starters described above. The GitHub Actions workflow
-tests and builds on Ubuntu and provides the Windows starter archive as a workflow
-artifact. An optional manual EXE build remains available through:
-
-```powershell
-powershell -File packaging/build_windows.ps1
-```
+The GitHub Actions workflow tests and builds on Ubuntu. Tags matching `v*` also
+publish a GitHub release containing only Linux artifacts. Windows installation
+is described above; no Windows release artifacts are produced.
 
 Builds require Python 3.10+, PyInstaller, and ffmpeg. Build artifacts are not
 committed to the repository.
