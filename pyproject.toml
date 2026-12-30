@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vinyl-spliter"
+version = "0.4.0"
+description = "Split vinyl recordings using silence detection and track lists"
+readme = "readme.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pydub>=0.25.1",
+  "numpy>=1.23",
+  "mutagen>=1.47",
+  "matplotlib>=3.7",
+  "audioop-lts>=0.2; python_version >= '3.13'",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+dev = ["pytest>=7.0", "PyInstaller>=6.0"]
+
+[project.scripts]
+vinyl-spliter = "vinyl_spliter.cli:main"
+vinyl-spliter-gui = "vinyl_spliter.gui:main"
+
+[tool.setuptools.packages.find]
+include = ["vinyl_spliter*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

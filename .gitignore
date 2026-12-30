@@ -1,0 +1,11 @@
+.idea/
+.vscode/
+.venv/
+.build-venv/
+build/
+dist/
+.pytest_cache/
+**/__pycache__/
+*.egg-info/
+*.py[cod]
+mac.csv
