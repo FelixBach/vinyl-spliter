@@ -7,6 +7,13 @@ editing tools, and project files.
 
 Only **Linux and Windows** are supported.
 
+## About
+
+Vinyl Spliter is a command-line and desktop tool for splitting digitized vinyl
+sides into individual tracks. It combines silence detection with editable CSV
+track lists and provides noise reduction, declicking, MP3/FLAC/WAV export, and
+`.vsplit.json` project files.
+
 ## Requirements
 
 - Python 3.10 or newer
@@ -77,6 +84,8 @@ The complete invocation is:
 
 ```bash
 python -m vinyl_spliter AUDIO TRACKS.csv [--side A] [--no-plot] [--no-review]
+    [--format mp3|flac|wav] [--bitrate 320k] [--naming title|number_title]
+    [--output-dir DIRECTORY] [--export-csv FILE] [--save-project FILE]
 ```
 
 Process all sides in a CSV automatically:
@@ -94,6 +103,43 @@ Additional analysis options:
 ```bash
 python -m vinyl_spliter AUDIO TRACKS.csv --threshold -35 --min-silence 600
 ```
+
+Export options and metadata overrides:
+
+```bash
+python -m vinyl_spliter side_a.wav tracks.csv --side A --format flac \
+    --output-dir exported --naming number_title --bitrate 320k \
+    --artist "Artist" --album "Album" --year 1977
+```
+
+`--format` accepts `mp3`, `flac`, or `wav`; `--bitrate` applies to MP3 exports.
+`--naming title` uses track titles, while `--naming number_title` prefixes the
+track number. `--output-dir` overrides the default `..._tracks` directory.
+
+Enable restoration and adjust its thresholds from the command line:
+
+```bash
+python -m vinyl_spliter side_a.wav tracks.csv --side A \
+    --restore-noise --restore-declick --noise-reduction 12 --noise-floor -50 \
+    --declick-threshold 2 --declick-window 55 --declick-overlap 75
+```
+
+Use `--no-restore` to disable restoration inherited from a project. The CLI
+uses the same ffmpeg filters and conservative defaults as the desktop app.
+
+Write the final track list and save or reload a project:
+
+```bash
+python -m vinyl_spliter --all tracks.csv --export-csv final.csv \
+    --save-project album.vsplit.json
+python -m vinyl_spliter --project album.vsplit.json --all --format wav
+```
+
+With `--all`, `--export-csv` writes one file per side with `_A`, `_B`, and so on
+appended to the requested filename. Project files preserve multiple sides,
+independent track intervals, silence settings, and restoration settings. The
+interactive GUI waveform and player are desktop features; the CLI provides
+interactive cut review when `--no-review` is not used.
 
 ## CSV format
 
@@ -181,12 +227,12 @@ audio with a common amplitude scale. Export can optionally include restoration.
 ## Output
 
 CLI export writes tracks to a `..._tracks` directory next to the audio file and
-encodes MP3 at 320 kbit/s by default. Filenames use the track title; collisions
-are resolved with `(2)`, `(3)`, and so on. The optional plot is named
-`side.plot.png`.
+encodes MP3 at 320 kbit/s by default. MP3, FLAC, and WAV are available through
+`--format`. Filenames use the track title by default; collisions are resolved
+with `(2)`, `(3)`, and so on. The optional plot is named `side.plot.png`.
 
-The GUI can also write FLAC and WAV files. An export preview is shown before
-writing.
+The GUI also provides an export preview before writing. Both interfaces write
+ID3 tags or Vorbis comments where the selected format supports them.
 
 ## Builds
 
